@@ -1,4 +1,4 @@
-<!DOCTYPE htm1>
+<!DOCTYPE html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -52,7 +52,7 @@
                 <td>Sets the timer duration</td>
             </tr>
             <tr>
-                <td>10k ohms contrat potentiometer</td>
+                <td>10k ohms contrast potentiometer</td>
                 <td>1</td>
                 <td>Adjusts the LCD contrast</td>
             </tr>
@@ -97,7 +97,7 @@
                 <td>Connects electronic components</td>
             </tr>
              <tr>
-                <td>Jumber wires</td>
+                <td>Jumper wires</td>
                 <td>multiple</td>
                 <td>Establish electrial connections</td>
             </tr>
@@ -139,12 +139,13 @@
         <a href="https://www.ezuim.com/d_sheets/lcd_1602.pdf " >reference LCD Datasheet</a>
         <img src="HCDE439, backlight calculation.jpg" />
         <p>I used 3 100 ohms resistors for the LEDs one for each.</p>
+        <p>Although the final prototype is powered by a 9V battery, the Arduino's built-in voltage regulator provides a regulated 5V supply. Therefore, 5V was used in the resistance calculations.</p>
         <img src="HCDE439, LED calculation.jpg" />
       </div>
 
       <div class="item">
-        <h3>Technical Writ-Up:</h3>
-        <h4>Sate diagram:</h4>
+        <h3>Technical Write-Up:</h3>
+        <h4>State diagram:</h4>
         <p>The system is programmed using Arduino to process user inputs and provide visual and auditory feedback throughout the countdown. The code is organized around three main states: setting the timer, running the countdown, and completing the timer.</p>
         <img src="State Diagram HCDE 439 final.png" />
         <h4>Setting the timer:</h4> 
@@ -155,8 +156,7 @@
         <p>The LED colors change based on the progress of the countdown. The red LED remains on during the first 80% of the selected duration, indicating that Mommy is busy. When only 20% of the duration remains, the red LED turns off and the yellow LED turns on, indicating that Mommy is almost free.</p>
         <h4>Completing the Timer</h4>
         <p>When the countdown reaches zero, the yellow LED turns off and the green LED turns on. The buzzer plays a melody to notify the child that the waiting period has ended. The LCD also displays the message "Mommy is free!" along with a custom smiley face character.</p>
-        <p>The completion message remains visible for 30 seconds before the system returns to its initial state. The user can also press the button to return to the initial state earlier.</p>
-        <h4>Canceling the Tmer</h4>
+        <p>After the melody finishes playing, the completion message remains visible for another 30 seconds before the system returns to its initial state. The user can press the start button as well to return to home screen.</p>
         <p>A cancellation feature was implemented to allow the user to stop the countdown before it ends. The Arduino monitors how long the push button is held using the millis() function. If the button is held continuously for five seconds during the countdown, the timer is canceled, all LEDs turn off, and the system returns to the timer-setting state.</p>
     </div>
     
@@ -164,9 +164,9 @@
       <div class="item firmware">
         <h2>Firmware:</h2>
         <p>Ardunio code snippet:</p>
-        <code><pre>
+        <pre><code>
        //LCD library
-        #include <LiquidCrystal.h>
+        #include &lt;LiquidCrystal.h&gt;
 
         // Initialize the LCD pins
         LiquidCrystal lcd(7, 8, 9, 10, 11, 12);
@@ -550,4 +550,7 @@
       </div>
       <div class="item">
     <img src="HCDE439, Final enclousre.jpeg" />
-   </div>
+        </div>
+    </div>
+  </body>
+</html>
