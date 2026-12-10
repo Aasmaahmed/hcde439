@@ -116,6 +116,12 @@ h2 {
   max-width: 800px;
   margin: 0;
   text-align: left;
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.item p {
+    margin-bottom: 20px;
 }
 
 .item img {
@@ -143,5 +149,36 @@ h2 {
     width: 120%;
     max-width: none;
     box-sizing: border-box;
+}
+
+.overview-text p {
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    margin-bottom: 30px;
+}
+
+th, td {
+    border: 1px solid #777;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: #29294d;
+    color: white;
+}
+
+td {
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #151530;
 }
 

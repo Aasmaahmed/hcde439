@@ -1,0 +1,546 @@
+<!DOCTYPE htm1>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, maximum-scale=1.0" />
+
+    <title>Asma Al-Hakem's HCDE 439 Physical Computing Page!</title>
+
+    <link href="style.css" rel="stylesheet" type="text/css" />
+  </head>
+  <body>
+    <h1>Final Project - Mommy's Time!</h1>
+    <div class="overview-text">
+      <img src="HCDE439, Final pic.jpg" />
+      <div><h2>Project Overview:</h2>
+      <p> Mommy’s Time is an interactive visual timer designed to help young children understand when their mother is busy and when she will be available again. The idea behind this project is to address an everyday parenting challenge: helping young children understand waiting when they have not yet developed a strong understanding of time.</p>
+
+        <p>The device uses a combination of visual and auditory feedback to communicate the mother's availability. Parents can set a timer using a rotary knob and start the countdown by pressing a button. Three colored LEDs communicate different stages of the waiting period, while an LCD displays the remaining time. Once the timer ends, a melody plays to notify the child that Mommy is available.</p>
+
+        <p>The goal of this project is to make waiting more understandable and predictable for young children while providing parents with a simple and interactive tool to communicate their availability.</p>
+
+      </div>
+    </div>
+    <div>
+        <h2> Live demo </h2>
+        <a href= >Operation Demo</a>
+    </div>
+    <div class="container">
+      <div class="item">
+        <h2>Technical Implementation</h2>
+        <h3>BOM:</h3>
+
+        <table>
+            <tr>
+                <th>Component</th>
+                <th>Quantity</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>Arduino Uno R3</td>
+                <td>1</td>
+                <td>Controls the system</td>
+            </tr>
+            <tr>
+                <td>16x2 LCD</td>
+                <td>1</td>
+                <td>Displays the remaining time</td>
+            </tr>
+            <tr>
+                <td>10k ohms rotary Potentiometer</td>
+                <td>1</td>
+                <td>Sets the timer duration</td>
+            </tr>
+            <tr>
+                <td>10k ohms contrat potentiometer</td>
+                <td>1</td>
+                <td>Adjusts the LCD contrast</td>
+            </tr>
+            <tr>
+                <td>Push Button</td>
+                <td>1</td>
+                <td>Starts and cancels the timer</td>
+            </tr>
+            <tr>
+                <td>Red LED</td>
+                <td>1</td>
+                <td>Indicates Mommy is busy</td>
+            </tr>
+             <tr>
+                <td>Yellow LED</td>
+                <td>1</td>
+                <td>Indicates Mommy is almost free</td>
+            </tr>
+             <tr>
+                <td>Green LED</td>
+                <td>1</td>
+                <td>Indicates Mommy is available</td>
+            </tr>
+             <tr>
+                <td>100 ohms resistors</td>
+                <td>3</td>
+                <td>Limit current through LEDs</td>
+            </tr>
+             <tr>
+                <td>220 ohms resistor</td>
+                <td>1</td>
+                <td>Limits current through the LCD backlight</td>
+            </tr>
+             <tr>
+                <td>Passive buzzer</td>
+                <td>1</td>
+                <td>Plays a melody when the timer ends</td>
+            </tr>
+             <tr>
+                <td>Breadboard</td>
+                <td>1</td>
+                <td>Connects electronic components</td>
+            </tr>
+             <tr>
+                <td>Jumber wires</td>
+                <td>multiple</td>
+                <td>Establish electrial connections</td>
+            </tr>
+             <tr>
+                <td>9v battery</td>
+                <td>1</td>
+                <td>Provides portable power</td>
+            </tr>
+             <tr>
+                <td>9v battery connector</td>
+                <td>1</td>
+                <td>Connects the battery to the Arduino</td>
+            </tr>
+             <tr>
+                <td>White and balck PLA filament</td>
+                <td>As needed</td>
+                <td>Used for the enclosure and components holders</td>
+            </tr>
+        </table>
+      </div>
+      <div class="item">
+        <h3>Schematics:</h3>
+        <img src="HCDE439, Final Schematics.jpeg" />
+      </div>
+      <div class="item">
+        <h3>Circuit:</h3>
+        <p>The circuit includes two main input devices: a potentiometer for adjusting the timer duration and a push button for starting and canceling the countdown. The potentiometer is connected to analog pin A0, while the push button is connected to digital pin2 using the Arduino’s internal pull-up resistor.</p>
+        <p>The output devices include three LEDs, a 16×2 LCD, and a passive buzzer. The LED is connected to digital pins 3,4,5 through 100 ohms current-limiting resistors. The LCD is connected using 4-bit communication mode, with digital pins 9, 10, 11, and 12 used for data transmission and pins 7 and 8 used for control signals. An additional potentiometer is used to adjust the LCD contrast, and a 220Ω resistor limits the current through its backlight. The passive buzzer is connected to digital pin13 to generate a melody when the timer ends.</p>
+        <p>All components share common power and ground connections through the breadboard. Jumper wires were used to establish connections, and wires were soldered to the rotary potentiometer terminals, and the button terminals to provide more secure connections.</p>
+        <p>The circuit was initially powered through a USB connection during development and testing. A 9V battery connected to the Arduino’s DC power jack was incorporated to allow the device to operate independently without being connected to a computer.</p>
+        <img src="HCDE439, Final Circuit.jpeg" /> 
+        <img src="HCDE439, Final Circuit close up.jpeg" />
+      </div>
+
+      <div>
+        
+        <h3>Resistance Calculations:</h3>
+        <p>I used a 220Ω resistor in series with the LCD backlight to limit the current. Based on a reference datasheet with a forward voltage of 4.1V and a supply voltage of 5V, the estimated current is 4.09mA. This provided sufficient brightness for my project while limiting power consumption.  </p>    
+        <a href="https://www.ezuim.com/d_sheets/lcd_1602.pdf " >reference LCD Datasheet</a>
+        <img src="HCDE439, backlight calculation.jpg" />
+        <p>I used 3 100 ohms resistors for the LEDs one for each.</p>
+        <img src="HCDE439, LED calculation.jpg" />
+      </div>
+
+      <div class="item">
+        <h3>Technical Writ-Up:</h3>
+        <h4>Sate diagram:</h4>
+        <p>The system is programmed using Arduino to process user inputs and provide visual and auditory feedback throughout the countdown. The code is organized around three main states: setting the timer, running the countdown, and completing the timer.</p>
+        <img src="State Diagram HCDE 439 final.png" />
+        <h4>Setting the timer:</h4> 
+        <p>When the device is initially powered on, the Arduino continuously reads the analog values from the potentiometer. These values, ranging from 0 to 1023, are mapped to a timer duration between 1 and 30 minutes. The selected duration is displayed on the LCD and updates as the user rotates the knob. During this state, all three LEDs remain off.</p>
+        <h4>Running the countdown</h4>
+        <p>Once the user presses the push button, the Arduino records the starting time and begins the countdown. The millis() function is used to track elapsed time and calculate the remaining duration. The LCD continuously updates to display the remaining minutes and seconds.</p>
+
+        <p>The LED colors change based on the progress of the countdown. The red LED remains on during the first 80% of the selected duration, indicating that Mommy is busy. When only 20% of the duration remains, the red LED turns off and the yellow LED turns on, indicating that Mommy is almost free.</p>
+        <h4>Completing the Timer</h4>
+        <p>When the countdown reaches zero, the yellow LED turns off and the green LED turns on. The buzzer plays a melody to notify the child that the waiting period has ended. The LCD also displays the message "Mommy is free!" along with a custom smiley face character.</p>
+        <p>The completion message remains visible for 30 seconds before the system returns to its initial state. The user can also press the button to return to the initial state earlier.</p>
+        <h4>Canceling the Tmer</h4>
+        <p>A cancellation feature was implemented to allow the user to stop the countdown before it ends. The Arduino monitors how long the push button is held using the millis() function. If the button is held continuously for five seconds during the countdown, the timer is canceled, all LEDs turn off, and the system returns to the timer-setting state.</p>
+    </div>
+    
+
+      <div class="item firmware">
+        <h2>Firmware:</h2>
+        <p>Ardunio code snippet:</p>
+        <code><pre>
+       //LCD library
+        #include <LiquidCrystal.h>
+
+        // Initialize the LCD pins
+        LiquidCrystal lcd(7, 8, 9, 10, 11, 12);
+
+        //Intialize a variable for A0
+        const int potPin = A0;
+
+        // Intialize a variable for button pin
+        const int buttonPin = 2;
+        // Store when the button starts being held
+        unsigned long buttonHoldStart = 0; 
+        // Track whether the button is being held
+        bool buttonHeld = false; 
+        // Set the required hold time to 5 seconds
+        const unsigned long cancelTime = 5000; 
+
+        // keep track of whether the timer is running
+        bool timerRunning = false;
+        // store the time when the countdown starts
+        unsigned long startTime = 0;
+        // store the selected duration in milliseconds
+        unsigned long duration = 0;
+
+        // Track whether the timer has completed
+        bool timerCompleted = false;
+        // Store when the completion waiting period starts
+        unsigned long completionTime = 0;
+        // Keep the completion message visible for 30 seconds
+        const unsigned long completionDuration = 30000;
+
+        // Assign digital pin 3 to the red LED
+        const int redLED = 3; 
+        // Assign digital pin 4 to the yellow LED
+        const int yellowLED = 4;
+        // Assign digital pin 5 to the green LED 
+        const int greenLED = 5; 
+
+        // Assign digital pin 13 to the buzzer
+        const int buzzerPin = 13;
+
+        // Create a custom smiley face character
+        byte smiley[8] = {
+        B00000,
+        B01010,
+        B01010,
+        B00000,
+        B10001,
+        B01110,
+        B00000,
+        B00000
+        };
+
+
+        void setup(){
+        //set up the LCD with 16 columns and 2 rows
+        lcd.begin(16, 2);
+        // Save the custom smiley face in LCD memory
+        lcd.createChar(0, smiley);
+        // set the potentiometer to read from A0
+        pinMode(potPin, INPUT);
+        // set the button as an input
+        pinMode(buttonPin, INPUT_PULLUP);
+        // Set the LEDs as an output
+        pinMode(redLED, OUTPUT); 
+        pinMode(yellowLED, OUTPUT);
+        pinMode(greenLED, OUTPUT); 
+        // Set the buzzer as an output
+        pinMode(buzzerPin, OUTPUT);
+        Serial.begin(9600); 
+        }
+
+        void loop() {
+
+        // Check if the timer is in the completed state
+        if (timerCompleted) {
+
+            // Check if 30 seconds have passed or the button is pressed
+            if (millis() - completionTime >= completionDuration ||
+                digitalRead(buttonPin) == LOW) {
+
+            // Exit the completed state
+            timerCompleted = false;
+
+            // Turn off the green LED
+            digitalWrite(greenLED, LOW);
+
+            // Clear the completion message
+            lcd.clear();
+
+            // Wait for the button to be released
+            while (digitalRead(buttonPin) == LOW) {
+                delay(10);
+            }
+            }
+
+            // Wait briefly before checking again
+            delay(100);
+
+            // Skip the rest of the loop
+            return;
+        }
+
+        // allow the user to select the duration
+        if (!timerRunning){
+            // read the potentiometer
+            int potValue = analogRead(potPin);
+            Serial.println(potValue);
+
+            //convert the reading to minutes
+            int minutes = map(potValue, 0, 1023, 1, 30);
+
+            // Turn off all LEDs
+            digitalWrite(redLED, LOW);
+            digitalWrite(yellowLED, LOW);
+            digitalWrite(greenLED, LOW);
+
+
+            //Display the project name
+            lcd.setCursor(0,0);
+            lcd.print("Mommy's Time");
+
+
+            // Display the selected duration
+            lcd.setCursor(0,1);
+            lcd.print("Set Time: ");
+            // Add a space for single-digit durations
+            if (minutes < 10) {
+            lcd.print(" ");
+            }
+
+            // Display the selected duration
+            lcd.print(minutes);
+            lcd.print(" min");
+
+            // start the timer when the button is pressed
+            if(digitalRead(buttonPin) == LOW){
+            // convert the selected minutes into milliseconds
+            duration = minutes * 60000UL;
+            //record the current time since the Arduino started
+            startTime = millis();
+            // change the timer state to running
+            timerRunning = true;
+            // Wait for the starting button press to be released
+            while (digitalRead(buttonPin) == LOW) { 
+            delay(10); // Pause briefly before checking again
+            }
+            // Reset the button hold state
+            buttonHeld = false; 
+            // clear the LCD before displaying the countdown
+            lcd.clear();
+
+            // wait for 50 milliseconds
+            delay(50);
+
+            }
+        }
+
+        //Run the countdown
+        else {
+            // Calculate how much time has passed since the countdown started
+            unsigned long elapsed = millis() - startTime; 
+            // Check if the button is pressed
+            if (digitalRead(buttonPin) == LOW) { 
+            // Check if the button has just started being held
+            if (!buttonHeld) { 
+                // Record when the button was pressed
+                buttonHoldStart = millis(); 
+                // Indicate that the button is being held
+                buttonHeld = true; 
+
+            } 
+            // Check if the button has been held for 5 seconds
+            if (millis() - buttonHoldStart >= cancelTime) { 
+                // Stop the countdown
+                timerRunning = false;
+                // Reset the button hold state
+                buttonHeld = false; 
+
+                digitalWrite(redLED, LOW); // Turn off the red LED
+                digitalWrite(yellowLED, LOW); // Turn off the yellow LED
+                digitalWrite(greenLED, LOW); // Turn off the green LED
+                // Clear the LCD
+                lcd.clear(); 
+                // Display the cancellation message
+                lcd.print("Timer cancelled"); 
+                // Wait until the button is released
+                while (digitalRead(buttonPin) == LOW) { 
+                // Pause briefly before checking again
+                delay(10); 
+                } 
+                // Display the cancellation message for another 2 seconds
+                delay(2000);
+                // Clear the LCD 
+                lcd.clear();
+                return; // Exit the current loop iteration
+
+            } 
+            // Run if the button is released
+            } else { 
+            // Reset the hold state
+            buttonHeld = false;
+
+            } 
+
+            
+            // Check if the elapsed time has reached or exceeded the selected duration
+            if (elapsed >= duration) { 
+            //turn off red LED
+            digitalWrite(redLED, LOW);
+            //turn off yellow LED
+            digitalWrite(yellowLED, LOW);
+            //turn on green LED
+            digitalWrite(greenLED, HIGH);
+            // Clear the previous countdown from the LCD
+            lcd.clear();
+            // Display the completion message on the first row 
+            lcd.print("Time is up!"); 
+            // Move the cursor to second row
+            lcd.setCursor(0, 1); 
+            // Display a message indicating that the waiting time is over
+            lcd.print("Mommy is free!");  
+            // Display the custom smiley face
+            lcd.write(byte(0));
+
+            // for loop to allow the note to play 3 times
+            for (int i = 0; i < 3; i++){ 
+
+                // play the sound
+                tone(buzzerPin, 523, 200); // Play note C
+                delay(250); // Wait before the next note
+
+                tone(buzzerPin, 659, 200); // Play note E
+                delay(250); // Wait before the next note
+
+                tone(buzzerPin, 784, 200); // Play note G
+                delay(250); // Wait before the next note
+
+                tone(buzzerPin, 1047, 500); // Play a higher C note
+                delay(1000); // Allow the final note to finish
+            }
+            // Stop the sound
+            noTone(buzzerPin);
+
+            // Wait for any previous button press to be released
+            while (digitalRead(buttonPin) == LOW) {
+                delay(10);
+            }
+
+            // Reset the button hold state
+            buttonHeld = false;
+
+            // Indicate that the countdown is no longer running
+            timerRunning = false;
+
+            // Enter the completed state
+            timerCompleted = true;
+
+            // Record when the completion waiting period starts
+            completionTime = millis();
+
+            }
+
+        
+            // Run this section if the countdown has not finished
+            else { 
+            // Calculate the remaining time in seconds and round up
+            unsigned long remaining = (duration - elapsed + 999) / 1000; 
+            // Calculate the number of whole minutes remaining
+            int minutesLeft = remaining / 60; 
+            // Calculate the remaining seconds using the remainder operator
+            int secondsLeft = remaining % 60; 
+            // Check if less than 80% of the time has passed
+            if (elapsed < duration * 0.8) { 
+                // Turn on the red LED
+                digitalWrite(redLED, HIGH);
+                // Turn off the yellow LED 
+                digitalWrite(yellowLED, LOW); 
+                // Turn off the green LED
+                digitalWrite(greenLED, LOW); 
+                // Move the cursor to the first row
+                lcd.setCursor(0, 0); 
+                // Display the busy message
+                lcd.print("Mommy is busy   "); 
+            // Run when the last 20% of the time is remaining
+            } else { 
+                // Turn off the red LED
+                digitalWrite(redLED, LOW); 
+                // Turn on the yellow LED
+                digitalWrite(yellowLED, HIGH); 
+                // Turn off the green LED
+                digitalWrite(greenLED, LOW); 
+                // Move the cursor to the first row
+                lcd.setCursor(0, 0);
+                // Display the almost done message
+                lcd.print("Almost done!    "); 
+            }
+            // Move the cursor to second row
+            lcd.setCursor(0, 1); 
+            // Display the countdown label
+            lcd.print("Time: "); 
+
+            // Check if the remaining minutes contain only one digit
+            if (minutesLeft < 10) { 
+                // Add a leading zero to maintain the MM:SS format
+                lcd.print("0"); 
+            } 
+            // Display the remaining minutes
+            lcd.print(minutesLeft); 
+            // Separate the minutes from the seconds
+            lcd.print(":"); 
+            // Check if the remaining seconds contain only one digit
+            if (secondsLeft < 10) { 
+                // Add a leading zero 
+                lcd.print("0"); 
+            } 
+            // Display the remaining seconds
+            lcd.print(secondsLeft); 
+            // Overwrite any leftover characters on the LCD
+            lcd.print("     "); 
+
+            }
+
+        } 
+        // Wait 100 milliseconds before repeating the loop
+        delay(100); 
+
+        } 
+
+
+
+
+        </code></pre>
+      </div>
+
+      <div class="item">
+        <h2>Design & Development Process:</h2>
+        <h3>1.Ideation!</h3>
+        <p>The idea behind this project came from a daily frustration I experienced with my three-year-old son. Whenever I needed some alone time, I would set a timer to help him understand that I would not be available until the timer went off. However, he struggled to understand how much time was left and would frequently come back to ask when I would be available.</p>
+        <p>I wanted to design a device that could communicate the passage of time visually without requiring him to understand numbers or read a traditional timer. I decided to use colored LEDs to represent different stages of waiting, an LCD to display the remaining time, and a sound to indicate when the waiting period was over.</p>
+        <h3>2.Circuit Prototyping</h3>
+        <p>I approached the circuit by connecting and testing one component at a time. I started with the LCD screen, followed by the potentiometer to test the countdown logic, the push button, the LEDs, and finally the buzzer.</p>
+        <p>Testing each component individually before integrating it into the existing circuit helped me identify wiring and programming issues early. This made debugging easier because I could isolate the source of a problem rather than troubleshoot the entire circuit at once.</p>
+        <p>I used pre-cut wires for most of my breadboard connections because they provided more stable connections and helped keep the circuit organized. However, the LCD required female-to-male jumper wires to connect its terminals to the breadboard.</p>
+        <p>As more components were added, managing the wires and maintaining secure connections became increasingly challenging. This also influenced my later decisions about component placement and enclosure design.</p>
+        <h3>3.Programming</h3>
+        <p>For the programming portion, I used millis() to track the countdown without blocking other functions. This allowed the Arduino to continuously update the LCD, control the LED indicators, and monitor the push button while the timer was running.</p>
+        <p>I organized the code around three main states: setting the timer, running the countdown, and completing the timer. The potentiometer readings were mapped to a duration between 1 and 30 minutes. The red LED remains on during the first 80% of the countdown, the yellow LED turns on during the remaining 20%, and the green LED turns on when the timer is complete.</p>
+        <p>One of the challenges was using a single push button for multiple functions. I wanted the user to start the timer with a short press and cancel it by holding the button for five seconds. To achieve this, I used millis() to track how long the button was pressed and conditional statements to determine its behavior based on the current state.</p>
+        <p>Another challenge was managing the transition between the countdown and completion states. I wanted the completion message and green LED to remain active for 30 seconds before returning to the initial screen, while also allowing the user to dismiss the message early. I addressed this by introducing separate state variables and tracking the completion time.</p>
+        <p>I tested and refined each function throughout the programming process to ensure that the different inputs and outputs worked together as intended.</p>
+        <h3>4.Enclosure Design and Iteration</h3>
+        <p>Since I wanted the product to stand upright, I started by designing and 3D printing individual component holders to prevent the electronics from moving or falling inside the enclosure. This was one of the most time-consuming stages because achieving the correct dimensions and tolerances required multiple iterations.</p>
+        <p>Mounting the LCD, LEDs, push button, and potentiometer onto the front panel also presented several challenges. I needed to ensure that the wires were long enough to reach the breadboard while maintaining secure connections. I soldered the wires directly to the terminals of both the potentiometer and the push button to prevent them from disconnecting during assembly and use.</p>
+        <p>For the potentiometer, I designed a custom holder and a shaft extension to make the knob accessible from outside the enclosure. For the push button, I designed a holder that secured the button body behind the front panel while allowing its cap to remain accessible. I also designed mounting holes for the LEDs and locating posts for the LCD.</p>
+        <p>I tested these holders individually and adjusted their dimensions, clearances, and mounting mechanisms before integrating them into the final enclosure. This helped reduce material waste and avoided having to reprint the entire enclosure whenever a component did not fit.</p>
+        <p>The final enclosure consisted of three parts:</p>
+        <li>Back panel: Included snap-fit holders for the Arduino, breadboard, and battery.</li>
+        <li>Middle shell: Provided clearance for the components and wiring, with openings for the buzzer sound and USB access.</li>
+        <li>Front panel: Included custom mounting features for the LCD, potentiometer, push button, and LEDs.</li>
+        <p>The USB opening allowed me to update the Arduino code without disassembling the entire product.</p>
+        <p><strong>Part Trials</strong></p>
+        <img src="HCDE439 part trails.jpg" />
+        <p><strong>Parts Stl</strong></p>
+
+
+        <h3>5.Final Assembly and Testing</h3>
+        <p>During final assembly, I encountered several challenges that were not apparent when testing the individual components.</p>
+        <p>I initially designed the middle shell with snap-fit posts to connect the front and back panels. My intention was to make the enclosure easy to disassemble in case I needed to access the electronics, reconnect wires, or replace the battery. Although the individual test posts fit correctly, the posts on the final enclosure were too fragile and broke easily. To avoid reprinting the entire shell, I used hot glue to secure the panels.</p>
+        <p>Another challenge was maintaining secure wiring connections while assembling the enclosure. Although the pre-cut wires and soldered connections provided more stability, some jumper wires still became disconnected as the components were moved into position. I attempted to secure these connections with hot glue, but some wires continued to move. This made me realize the importance of considering wire routing, connection reliability, and assembly order earlier in the design process.</p>
+        <p>I also initially planned to engrave the title and labels directly onto the front panel. However, repeated printing failures led me to simplify the design and use printed paper labels instead. This allowed me to maintain the visual communication of the interface without spending additional time and material on unsuccessful prints.</p>
+        <p>Finally, I tested the assembled prototype to ensure that the countdown, LED transitions, LCD messages, push button, and buzzer worked together as intended.</p>
+        <p>These challenges taught me the importance of developing the circuit and enclosure in parallel, planning component orientation and wiring ahead of time, and testing individual parts before final assembly.</p>
+        <img src="HCDE439, Final pic.jpg" />
+        <img src="HCDE439, Final enclousre.jpeg" />
+      </div>
+
+   
